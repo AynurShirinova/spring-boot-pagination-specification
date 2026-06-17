@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  # 1. PostgreSQL Verilənlər Bazası
+  postgres-baza:
+    image: postgres:latest
+    container_name: postgres_container
+    environment:
+      POSTGRES_DB: mydatabase
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "5432:5432"
+
+  # 2. Sənin Spring Boot Tətbiqin
+  spring-app:
+    build: .
+    container_name: spring_app_container
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres-baza
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-baza:5432/mydatabase
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=1234
